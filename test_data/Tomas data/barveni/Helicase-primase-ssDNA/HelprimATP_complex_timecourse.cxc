@@ -1,0 +1,33 @@
+# --- DYNAMIC HDX COMPLEX VISUALIZATION ---
+close all
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/Tomas data/HelprimATP.pdb"
+combine #1 name Cond2_20s modelId #2
+combine #1 name Cond2_60s modelId #3
+combine #1 name Cond2_300s modelId #4
+combine #1 name Cond2_1200s modelId #5
+combine #1 name Cond2_7200s modelId #6
+close #1
+hide atoms
+show cartoons
+
+# --- LOAD ATTRIBUTES AND COLOR ---
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/Tomas data/barveni/Helicase-primase-ssDNA/HelprimATP_hdx.defattr"
+color #2 black
+color byattribute hd_exchange #2 palette blue:white:red range -22.361141,22.361141 novalue black
+color #3 black
+color byattribute hd_exchange #3 palette blue:white:red range -22.361141,22.361141 novalue black
+color #4 black
+color byattribute hd_exchange #4 palette blue:white:red range -22.361141,22.361141 novalue black
+color #5 black
+color byattribute hd_exchange #5 palette blue:white:red range -22.361141,22.361141 novalue black
+color #6 black
+color byattribute hd_exchange #6 palette blue:white:red range -22.361141,22.361141 novalue black
+
+# --- LAYOUT AND UI ---
+tile #2,3,4,5,6
+alias show_key key blue:-22.4 white:0.0 red:22.4 labelColor black
+alias hide_key ~key
+buttonpanel Legend add "Show Legend" command show_key
+buttonpanel Legend add "Hide Legend" command hide_key
+set bgColor white
+view

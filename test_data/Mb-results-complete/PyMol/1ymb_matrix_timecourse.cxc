@@ -1,0 +1,63 @@
+# --- DYNAMIC HDX MATRIX VISUALIZATION ---
+close all
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/test_data/Mb-results-complete/PyMol/1ymb.pdb"
+combine #1 name Cond2_20s modelId #2
+combine #1 name Cond2_60s modelId #3
+combine #1 name Cond2_300s modelId #4
+combine #1 name Cond2_1200s modelId #5
+combine #1 name Cond2_7200s modelId #6
+combine #1 name Cond3_20s modelId #7
+combine #1 name Cond3_60s modelId #8
+combine #1 name Cond3_300s modelId #9
+combine #1 name Cond3_1200s modelId #10
+combine #1 name Cond3_7200s modelId #11
+combine #1 name Cond4_20s modelId #12
+combine #1 name Cond4_60s modelId #13
+combine #1 name Cond4_300s modelId #14
+combine #1 name Cond4_1200s modelId #15
+combine #1 name Cond4_7200s modelId #16
+close #1
+hide atoms
+show cartoons
+
+# --- LOAD ATTRIBUTES AND COLOR ---
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/test_data/Mb-results-complete/PyMol/1ymb_hdx.defattr"
+color #2 black
+color byattribute hd_exchange #2 palette blue:white:red range -84.9,84.9 novalue black
+color #3 black
+color byattribute hd_exchange #3 palette blue:white:red range -84.9,84.9 novalue black
+color #4 black
+color byattribute hd_exchange #4 palette blue:white:red range -84.9,84.9 novalue black
+color #5 black
+color byattribute hd_exchange #5 palette blue:white:red range -84.9,84.9 novalue black
+color #6 black
+color byattribute hd_exchange #6 palette blue:white:red range -84.9,84.9 novalue black
+color #7 black
+color byattribute hd_exchange #7 palette blue:white:red range -84.9,84.9 novalue black
+color #8 black
+color byattribute hd_exchange #8 palette blue:white:red range -84.9,84.9 novalue black
+color #9 black
+color byattribute hd_exchange #9 palette blue:white:red range -84.9,84.9 novalue black
+color #10 black
+color byattribute hd_exchange #10 palette blue:white:red range -84.9,84.9 novalue black
+color #11 black
+color byattribute hd_exchange #11 palette blue:white:red range -84.9,84.9 novalue black
+color #12 black
+color byattribute hd_exchange #12 palette blue:white:red range -84.9,84.9 novalue black
+color #13 black
+color byattribute hd_exchange #13 palette blue:white:red range -84.9,84.9 novalue black
+color #14 black
+color byattribute hd_exchange #14 palette blue:white:red range -84.9,84.9 novalue black
+color #15 black
+color byattribute hd_exchange #15 palette blue:white:red range -84.9,84.9 novalue black
+color #16 black
+color byattribute hd_exchange #16 palette blue:white:red range -84.9,84.9 novalue black
+
+# --- GRID LAYOUT AND UI ---
+tile #2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 columns 5
+alias show_key key blue:-84.9 white:0.0 red:84.9 labelColor black
+alias hide_key ~key
+buttonpanel Legend add "Show Legend" command show_key
+buttonpanel Legend add "Hide Legend" command hide_key
+set bgColor white
+view

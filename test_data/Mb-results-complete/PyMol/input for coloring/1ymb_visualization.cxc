@@ -1,0 +1,27 @@
+# --- DYNAMIC HDX VISUALIZATION (GROUPED BY: CONDITION ONLY) ---
+close all
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/Mb-results-complete/PyMol/1ymb.pdb"
+combine #1 name Cond_2 modelId #2
+combine #1 name Cond_3 modelId #3
+combine #1 name Cond_4 modelId #4
+close #1
+hide atoms
+show cartoons
+
+# --- LOAD ATTRIBUTES AND COLOR ---
+open "/Users/kristynabukackova/Desktop/MyProjects/BIOCEV-ChimeraX/Mb-results-complete/PyMol/input for coloring/1ymb_hdx.defattr"
+color #2 black
+color byattribute hd_exchange #2 palette blue:white:red range -84.9,84.9 novalue black
+color #3 black
+color byattribute hd_exchange #3 palette blue:white:red range -84.9,84.9 novalue black
+color #4 black
+color byattribute hd_exchange #4 palette blue:white:red range -84.9,84.9 novalue black
+
+# --- GRID LAYOUT AND UI ---
+tile #2,3,4
+alias show_key key blue:-84.9 white:0.0 red:84.9 labelColor black
+alias hide_key ~key
+buttonpanel Legend add "Show Legend" command show_key
+buttonpanel Legend add "Hide Legend" command hide_key
+set bgColor white
+view
